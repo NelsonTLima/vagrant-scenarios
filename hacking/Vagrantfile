@@ -1,0 +1,37 @@
+# vi: set ft=ruby
+
+Vagrant.configure("2") do |config|
+
+  config.vm.define "kali" do |kali|
+    kali.vm.box = "kalilinux/rolling"
+    kali.vm.network "private_network", ip: "192.168.57.55"
+    config.vm.network "public_network", bridge: "wlp3s0", ip: "192.168.15.55"
+    kali.vm.hostname = "kali"
+
+    kali.vm.provider "virtualbox" do |vb|
+      vb.name = "kali"
+      vb.gui = false
+      vb.memory = "2048"
+      vb.cpus = 2
+    end
+  end
+
+  config.vm.define "meta" do |meta|
+    meta.vm.box = "rapid7/metasploitable3-ub1404"
+    meta.vm.network "private_network", ip: "192.168.57.66"
+    config.vm.network "public_network", bridge: "wlp3s0", ip: "192.168.15.66"
+    meta.vm.hostname = "meta"
+
+    meta.vm.provider "virtualbox" do |vb|
+      vb.name = "meta"
+      vb.gui = false
+      vb.memory = "2048"
+      vb.cpus = 2
+    end
+  end
+
+  # config.vm.provision "ansible" do |ansible|
+  #   ansible.playbook = "playbook.yml"
+  #   ansible.compatibility_mode = "2.0"
+  # end
+end
